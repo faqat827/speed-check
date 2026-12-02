@@ -24,3 +24,14 @@ def memory_report(x):
     
     list_mb = round(list_bytes / (1024 * 1024), 2)
     numpy_mb = round(numpy_bytes / (1024 * 1024), 2)
+
+    return {
+        "list_mb": list_mb,
+        "numpy_mb": numpy_mb,
+        "speedup": speedup,
+    }
+
+
+if __name__ == "__main__":
+    report = memory_report(2_000_000)
+    print(report)
