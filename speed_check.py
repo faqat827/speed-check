@@ -10,3 +10,14 @@ def memory_report(x):
     
     list_bytes = sys.getsizeof(py_list) + sum(sys.getsizeof(x) for x in py_list)
     numpy_bytes = np_arr.nbytes
+    
+    t0 = time.perf_counter()
+    _ = [x ** 2 for x in py_list]
+    list_time = time.perf_counter() - t0
+
+    t0 = time.perf_counter()
+    _ = np_arr ** 2
+    numpy_time = time.perf_counter() - t0
+
+    speedup = list_time / numpy_time
+    print(f"Speedup (List vs NumPy): {speedup:.1f}x")
