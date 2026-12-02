@@ -21,3 +21,6 @@ def memory_report(x):
 
     speedup = list_time / numpy_time
     print(f"Speedup (List vs NumPy): {speedup:.1f}x")
+    
+    list_mb = round(list_bytes / (1024 * 1024), 2)
+    numpy_mb = round(numpy_bytes / (1024 * 1024), 2)
